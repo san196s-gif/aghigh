@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>آزمایشگاه پروتز مجازی WebGL — طلای عقیق یزد</title>
+    <link rel="icon" type="image/webp" href="/assets/media/Logo-Fav-aghighgold.webp" />
+    <script type="module" crossorigin src="/assets/vtoLab-DWH3FVs0.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="/assets/vtoLab-DWqdPpYX.css">
+  </head>
+  <body>
+    <div id="vto-lab" data-vto-lab data-vto-ready="false" data-render-mode="SYNTHETIC_FALLBACK">
+      <header class="lab-head">
+        <div>
+          <p class="lab-kicker">آزمایشگاه فنی • نسخهٔ آزمایشی</p>
+          <h1>پروتز مجازی سه‌بعدی با WebGL و PBR</h1>
+        </div>
+        <div class="lab-labels" aria-label="برچسب وضعیت">
+          <span class="lab-chip" data-label-render-mode>SYNTHETIC_FALLBACK</span>
+          <span class="lab-chip" data-label-calibration>NEEDS_CALIBRATION_ASSETS</span>
+          <span class="lab-chip lab-chip--warn" data-label-mesh>BLOCKED_MISSING_3D_MESH</span>
+        </div>
+      </header>
+
+      <main class="lab-grid">
+        <section class="lab-stage" aria-label="نمای سه‌بعدی">
+          <canvas id="vto-canvas" width="900" height="640" aria-label="النگوی سه‌بعدی دور مچ دست"></canvas>
+          <div class="lab-overlay" data-occlusion-info>
+            <span>دو پاس عمق‌محور: قوس پشت ← ماسک عمق مچ ← قوس جلو</span>
+            <span data-fps>—</span>
+          </div>
+        </section>
+
+        <aside class="lab-panel" aria-label="کنترل‌ها">
+          <details open>
+            <summary>کنترل‌های نمایش</summary>
+            <label>بزرگ‌نمایی النگو <input type="range" id="zoom" min="0.6" max="1.8" step="0.01" value="1" data-control="zoom" /></label>
+            <label>زاویهٔ دست و بدن <input type="range" id="hand-angle" min="-35" max="35" step="1" value="0" data-control="handAngle" /></label>
+            <label>چرخش النگو <input type="range" id="jewel-rotation" min="-180" max="180" step="1" value="0" data-control="jewelRotation" /></label>
+            <label>دمای رنگ نور <input type="range" id="lighting" min="2500" max="9000" step="100" value="5500" data-control="lightingK" /></label>
+          </details>
+
+          <details open>
+            <summary>جنس و پرداخت (PBR)</summary>
+            <label>رنگ طلا
+              <select id="metal-color" data-control="color">
+                <option value="#d4af37">زرد (طلایی)</option>
+                <option value="#c89d54">شامپاینی</option>
+                <option value="#e5d6c2">سفید</option>
+                <option value="#d79a8c">رزگلد</option>
+              </select>
+            </label>
+            <label>پرداخت
+              <select id="finish" data-control="finish">
+                <option value="0.22">آینه‌ای</option>
+                <option value="0.38">مات</option>
+                <option value="0.3">برس‌خورده</option>
+              </select>
+            </label>
+          </details>
+
+          <details>
+            <summary>قاب‌بندی و پس‌زمینه</summary>
+            <div class="lab-row">
+              <button type="button" class="lab-btn" data-framing="closeup">نمای نزدیک</button>
+              <button type="button" class="lab-btn" data-framing="full">نمای کامل</button>
+            </div>
+            <label>عکس آزمایشی پس‌زمینه (فقط سمت مرورگر)
+              <input type="file" id="photo" accept="image/png,image/jpeg,image/webp" data-control="photo" />
+            </label>
+            <p class="lab-hint">عکس در مرورگر می‌ماند و به سرور فرستاده نمی‌شود. در سرور واقعی، پروتز با TTL ۲۴ ساعته و فضای خصوصی هر کاربر ذخیره می‌شود.</p>
+          </details>
+
+          <details>
+            <summary>راهنمای فنی</summary>
+            <p class="lab-hint">این صفحه با Three.js و شیدر PBR فیزیکی (MeshPhysicalMaterial) کار می‌کند. النگو به دو قوس پشت و جلو تقسیم شده و ماسک عمق مچ، قوس پشت را می‌پوشاند. چون مش واقعی هر SKU و نقشهٔ عمق موجود نیست، همه‌چیز با برچسب SYNTHETIC_FALLBACK نمایش داده می‌شود و هیچ جایگزین ۲بعدی به‌جای خروجی واقعی معرفی نمی‌شود.</p>
+          </details>
+
+          <p class="lab-status" data-lab-status role="status" aria-live="polite">در حال آماده‌سازی…</p>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>
